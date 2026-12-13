@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+.venv/
+*.py[cod]
+체스_기보_동기화.bat
+
+

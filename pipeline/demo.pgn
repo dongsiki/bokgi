@@ -1,0 +1,204 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/R5BfLQdA"]
+[Date "2023.12.14"]
+[White "Bahia676"]
+[Black "Pro100_1973"]
+[Result "*"]
+[UTCDate "2023.12.14"]
+[UTCTime "18:18:23"]
+[TimeControl "900+3"]
+[ECO "C50"]
+[Opening "Italian Game: Anti-Fried Liver Defense"]
+[FEN "r2qk2r/ppp2pp1/3b3p/4p3/2BN1n2/P2P3b/1PPN1PP1/R1BQ1RK1 w kq - 0 11"]
+[SetUp "1"]
+
+11. gxh3 { [%eval -8.51] [%refutation d8g5 d1g4 f4h3 g1h1 g5g4] } ( 11. Ne4 { [%eval 5.29] } 11...
+Bxg2 12. Bxf4 Bxe4 13. Re1 ) *
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/mJlZVQjJ"]
+[Date "2026.04.08"]
+[White "MohamedAsharafE4E5"]
+[Black "MrBarnesMustache"]
+[Result "*"]
+[UTCDate "2026.04.08"]
+[UTCTime "14:36:08"]
+[TimeControl "600+0"]
+[ECO "B34"]
+[Opening "Sicilian Defense: Accelerated Dragon, Modern Variation"]
+[FEN "r3k2r/p1Qp3p/b1p1R3/6p1/4P3/2N1b3/PPP1B1qP/R2K4 b kq - 0 18"]
+[SetUp "1"]
+
+18... dxe6 { [%eval #2] [%refutation e2h5 e8f8 c7f7] } ( 18... Kf8 { [%eval 0.00] } 19. Rf6+ Kg7
+20. Qxd7+ Kxf6 ) *
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/VlZJeZFR"]
+[Date "2018.04.10"]
+[White "Deador222"]
+[Black "KuzenkovRoman"]
+[Result "*"]
+[UTCDate "2018.04.10"]
+[UTCTime "08:12:49"]
+[TimeControl "600+2"]
+[ECO "D30"]
+[Opening "Queen's Gambit Declined"]
+[FEN "rn1qk2r/1b3ppp/p4n2/1p1P4/1bP5/2N2N2/3B1PPP/R2QKB1R b KQkq - 0 12"]
+[SetUp "1"]
+
+12... bxc4 { [%eval 6.31] [%refutation d1a4 b8d7 a4b4 d8b6 b4b6] } ( 12... O-O { [%eval -0.72] }
+13. Rb1 bxc4 14. Bxc4 Bxc3 ) *
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/cQcxf3xH"]
+[Date "2022.01.21"]
+[White "AgustinLepre"]
+[Black "vcsr43"]
+[Result "*"]
+[UTCDate "2022.01.21"]
+[UTCTime "17:29:01"]
+[TimeControl "720+15"]
+[ECO "C00"]
+[Opening "French Defense: Steinitz Attack"]
+[FEN "r1b2rk1/pp3pp1/1qn1pn1p/1N1p4/3P1B2/8/PPP1BPPP/R2Q1RK1 b - - 3 12"]
+[SetUp "1"]
+
+12... a6 { [%eval 5.57] [%refutation f4c7 b6b5 e2b5 a6b5 f2f3] } ( 12... Ne8 { [%eval 0.09] } 13.
+c3 a6 14. Nd6 Qc7 ) *
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/eItBrW8j"]
+[Date "2023.08.21"]
+[White "ChaoticZugzwanger"]
+[Black "RUAIRI12"]
+[Result "*"]
+[UTCDate "2023.08.21"]
+[UTCTime "12:24:10"]
+[TimeControl "600+0"]
+[ECO "B10"]
+[Opening "Caro-Kann Defense"]
+[FEN "r4rk1/1p2qppp/p1n1p3/3p4/N1PPn1b1/P2B1N2/1P3PPP/2RQ1RK1 b - - 0 13"]
+[SetUp "1"]
+
+13... Nxd4 { [%eval 3.97] [%refutation d3e4 d5e4 d1d4 g4f3 g2f3] } ( 13... Ng5 { [%eval -1.74] }
+14. Be2 Bxf3 15. Bxf3 Rad8 ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/Lp3h1Rlb"]
+[Date "2023.02.22"]
+[White "Clavis"]
+[Black "chakradeoo1"]
+[Result "*"]
+[UTCDate "2023.02.22"]
+[UTCTime "16:06:33"]
+[TimeControl "180+0"]
+[ECO "D00"]
+[Opening "Queen's Pawn Game: Accelerated London System"]
+[FEN "2r2rk1/Qp3ppp/2nqpn2/1Bpp1b2/3P4/2P1PN2/PP1N1PPP/R3K2R w KQ - 0 11"]
+[SetUp "1"]
+
+11. dxc5 { [%eval -6.17] [%refutation c6a7 c5d6 a7b5 a2a4 b5d6] } ( 11. Qxc5 { [%eval 2.24] } 11...
+Qxc5 12. dxc5 Na7 13. Be2 ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/rfsxt0Gm"]
+[Date "2026.01.21"]
+[White "MingChang"]
+[Black "iyisatranc"]
+[Result "*"]
+[UTCDate "2026.01.21"]
+[UTCTime "10:51:02"]
+[TimeControl "180+2"]
+[ECO "C57"]
+[Opening "Italian Game: Two Knights Defense, Ulvestad Variation"]
+[FEN "r3kb1r/pbpq2pp/2n2p2/1B1Pp1N1/3n4/2N2Q2/PP3PPP/R1B2RK1 w kq - 1 13"]
+[SetUp "1"]
+
+13. dxc6 { [%eval -6.31] [%refutation d4f3 g5f3 b7c6 b5c4 d7g4] } ( 13. Qh5+ { [%eval 1.44] } 13...
+g6 14. dxc6 Bxc6 15. Bxc6 ) *
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/g4PkwVyg"]
+[Date "2026.02.20"]
+[White "beeradical"]
+[Black "bugsbunnies20"]
+[Result "*"]
+[UTCDate "2026.02.20"]
+[UTCTime "19:12:15"]
+[TimeControl "600+0"]
+[ECO "B21"]
+[Opening "Sicilian Defense: Smith-Morra Gambit Accepted"]
+[FEN "rnbqk2r/3pnpbp/4p1p1/1N6/4PB2/1Q3N2/PP3PPP/3RK2R b Kkq - 0 11"]
+[SetUp "1"]
+
+11... O-O { [%eval 4.27] [%refutation f4c7 d8e8 b5d6 c8a6 f3e5] } ( 11... Qa5+ { [%eval -2.43] }
+12. Bd2 Qxa2 13. Nc7+ Kf8 ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/BUmhzqOO"]
+[Date "2021.04.01"]
+[White "capedbaldly"]
+[Black "joseluisesss"]
+[Result "*"]
+[UTCDate "2021.04.01"]
+[UTCTime "22:32:50"]
+[TimeControl "180+0"]
+[ECO "D20"]
+[Opening "Queen's Gambit Accepted: Old Variation"]
+[FEN "2rk1bnr/Q1q1pppp/1n6/8/2BP4/4PP2/3N1P1P/R1B1K2R w KQ - 1 14"]
+[SetUp "1"]
+
+14. Bxf7 { [%eval -4.37] [%refutation c7a7 a1a7 c8c1 e1e2 c1h1] } ( 14. Qxc7+ { [%eval 6.16] }
+14... Rxc7 15. Bxf7 e5 16. Bxg8 ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/S6ffUQMQ"]
+[Date "2025.11.21"]
+[White "sharrysaraf"]
+[Black "FastKnightz"]
+[Result "*"]
+[UTCDate "2025.11.21"]
+[UTCTime "07:01:31"]
+[TimeControl "180+0"]
+[ECO "D22"]
+[Opening "Queen's Gambit Accepted: Alekhine Defense"]
+[FEN "8/7p/6k1/8/P4p2/5P1P/2KQq3/8 b - - 1 52"]
+[SetUp "1"]
+
+52... Qxf3 { [%eval 6.81] [%refutation d2d3 f3d3 c2d3 g6h5 d3e4] } ( 52... Qc4+ { [%eval 0.00] }
+53. Kb2 Kh5 54. Qd7 Qe2+ ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/pGtJGs50"]
+[Date "2026.02.04"]
+[White "sanjee98"]
+[Black "CheckamateoChessashi"]
+[Result "*"]
+[UTCDate "2026.02.04"]
+[UTCTime "07:50:22"]
+[TimeControl "180+2"]
+[ECO "B13"]
+[Opening "Caro-Kann Defense: Exchange Variation"]
+[FEN "8/8/p7/8/4K3/1P6/k7/8 w - - 0 47"]
+[SetUp "1"]
+
+47. Kd4 { [%eval -7.07] [%refutation a2b3 d4d3 a6a5 d3d2 b3b2] } ( 47. b4 { [%eval -0.19] } 47...
+Ka3 48. Kd3 Kxb4 49. Kc2 ) *
+
+[Event "rated blitz game"]
+[Site "https://lichess.org/game/Bg1XmQNB"]
+[Date "2026.02.21"]
+[White "alexandrehz"]
+[Black "chesspronoobverypro"]
+[Result "*"]
+[UTCDate "2026.02.21"]
+[UTCTime "07:17:57"]
+[TimeControl "180+2"]
+[ECO "D00"]
+[Opening "Queen's Pawn Game: Accelerated London System"]
+[FEN "3q2k1/1R3p1p/7K/p4p2/P1pP1RP1/2P1P2P/8/8 w - - 0 36"]
+[SetUp "1"]
+
+36. Rxf5 { [%eval #-2] [%refutation d8h4 f5h5 h4f6] } ( 36. gxf5 { [%eval 2.70] } 36... Kh8 37. h4
+Qf8+ 38. Kh5 ) *
+

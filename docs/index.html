@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="복기닷컴(복닷) — Chess.com 실전 기보에서 놓친 최선의 수를 Stockfish로 분석하고 간격 반복으로 복기하는 트레이너입니다.">
+  <meta name="color-scheme" content="dark light">
+  <title>복기닷컴 (복닷) — 체스 실수 복기 트레이너</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data/puzzles-inline.js"></script>
+  <script src="./app.bundle.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-pawn" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6Zm-3.9 8.6c0-.8.8-1.3 2-1.3h3.8c1.2 0 2 .5 2 1.3 0 .7-.6 1.2-1.5 1.3.5 2.9 1.7 5 3.7 6.4H5.9c2-1.4 3.2-3.5 3.7-6.4-.9-.1-1.5-.6-1.5-1.3ZM4.5 19.6c0-.8.7-1.5 1.5-1.5h12c.8 0 1.5.7 1.5 1.5v.4c0 .8-.7 1.5-1.5 1.5H6c-.8 0-1.5-.7-1.5-1.5v-.4Z"/></symbol>
+    <symbol id="icon-puzzle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 3a2.3 2.3 0 0 1 2.2 2.9h3.3A1.5 1.5 0 0 1 20 7.4v3.3a2.3 2.3 0 1 1 0 4.2v3.6a1.5 1.5 0 0 1-1.5 1.5h-3.6a2.3 2.3 0 1 0-4.2 0H5.5A1.5 1.5 0 0 1 4 18.5v-3.6a2.3 2.3 0 1 1 0-4.2V7.4a1.5 1.5 0 0 1 1.5-1.5h3.3A2.3 2.3 0 0 1 13 3Z"/></symbol>
+    <symbol id="icon-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16M4 12l8-8m0 16 8-8"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 4v15a1 1 0 0 0 1 1h15M8 16v-4m5 4V8m5 8V5"/></symbol>
+    <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m14 3 1 3 3 1 3 1v3l-2 1v2l2 1v3l-3 1-3 1-1 2h-4l-1-2-3-1-3-1v-3l2-1v-2l-2-1V8l3-1 3-1 1-3z" transform="translate(1 0) scale(.92)"/></symbol>
+    <symbol id="icon-theme" viewBox="0 0 24 24"><path d="M20.6 15a9 9 0 0 1-11.5-11.5A9 9 0 1 0 20.6 15Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2m0 14.6v2.2M4.7 4.7l1.6 1.6m11.4 11.4 1.6 1.6M2.5 12h2.2m14.6 0h2.2M4.7 19.3l1.6-1.6m11.4-11.4 1.6-1.6"/></symbol>
+    <symbol id="icon-hint" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 1H9z"/></symbol>
+    <symbol id="icon-retry" viewBox="0 0 24 24"><path d="M5 10a7.5 7.5 0 1 1 .5 6M5 5v5h5"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="icon-flip" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12.3 2.8c.4 3.4-2.1 5.2-2.1 8a2.7 2.7 0 0 0 5.4.2c0-1.3-.5-2.4-1.1-3.3 3.1 1.7 5 4.6 5 8a7.5 7.5 0 1 1-15 0c0-4.6 3.5-8.4 7.8-12.9Z"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M5.2 20c.6-3.7 3.2-5.8 6.8-5.8s6.2 2.1 6.8 5.8z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" data-page="training" aria-label="Bokgi.com (복기닷컴)">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-pawn"/></svg></span>
+          <span class="brand-text">Bokgi<span class="brand-tld">.com</span></span>
+        </button>
+        <nav class="site-nav" aria-label="주 메뉴">
+          <button type="button" data-page="training" aria-current="page"><svg class="nav-icon-puzzles" aria-hidden="true"><use href="#icon-puzzle"/></svg>훈련</button>
+          <button type="button" data-page="analytics"><svg class="nav-icon-analytics" aria-hidden="true"><use href="#icon-chart"/></svg>분석</button>
+          <button type="button" data-page="settings"><svg class="nav-icon-settings" aria-hidden="true"><use href="#icon-gear"/></svg>설정</button>
+        </nav>
+        <div class="rail-footer">
+          <button type="button" id="open-account" class="rail-action rail-action-account" title="다른 Chess.com 아이디로 실수 분석하기" aria-label="계정 분석">
+            <svg aria-hidden="true"><use href="#icon-user"/></svg>
+            <span class="rail-label">계정 분석</span>
+          </button>
+          <button type="button" id="sync-games" class="rail-action" title="현재 계정의 새 대국을 가져와 Stockfish로 분석합니다" aria-label="새로고침">
+            <svg aria-hidden="true"><use href="#icon-retry"/></svg>
+            <span class="rail-label">새로고침</span>
+          </button>
+          <p id="sync-status" class="rail-status" role="status" aria-live="polite" hidden></p>
+          <button type="button" id="theme" class="theme-toggle" title="라이트 모드로 전환" aria-label="다크 모드" aria-pressed="true">
+            <svg aria-hidden="true"><use id="theme-icon" href="#icon-sun"/></svg>
+            <span class="theme-label">라이트 모드</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="main" tabindex="-1">
+      <section id="training" aria-labelledby="training-title">
+        <div class="training-workspace">
+          <header class="panel-header">
+            <div class="panel-title-row">
+              <div class="panel-title-group">
+                <span class="panel-icon" aria-hidden="true"><svg><use href="#icon-puzzle"/></svg></span>
+                <h1 id="training-title">실수 복기</h1>
+              </div>
+              <button type="button" class="source-label" id="dataset-source" title="계정 변경 및 실수 분석" hidden></button>
+            </div>
+            <div class="mode-strip">
+              <div class="mode-group" role="group" aria-label="훈련 방식">
+                <button type="button" data-mode="due" aria-pressed="true">오늘의 복습 <span id="due-count">0</span></button>
+                <button type="button" data-mode="all" aria-pressed="false">전체 실수</button>
+                <button type="button" data-mode="focus" aria-pressed="false">집중 훈련</button>
+              </div>
+              <span class="mode-count" id="mode-count"></span>
+            </div>
+            <div id="filters" class="filter-row" hidden>
+              <label>대국 단계<select id="phase"><option value="">모든 단계</option></select></label>
+              <label>실수 유형<select id="motif"><option value="">모든 유형</option></select></label>
+              <label>오프닝<select id="opening"><option value="">모든 오프닝</option></select></label>
+              <label>손실 크기<select id="severity"><option value="">모든 손실</option><option value="200">200 cp 이상</option><option value="300">300 cp 이상</option><option value="500">500 cp 이상</option><option value="mate">메이트 전환</option></select></label>
+            </div>
+          </header>
+
+          <div id="empty-training" class="empty-state" role="status">퍼즐을 불러오는 중입니다.</div>
+
+          <div class="board-column" id="training-grid" hidden>
+            <div class="player-bar player-top">
+              <div class="player-identity">
+                <span class="player-avatar" id="top-avatar" data-color="b" aria-hidden="true"><svg><use href="#icon-user"/></svg></span>
+                <div class="player-meta">
+                  <strong id="top-player-name"></strong>
+                  <span id="top-player-tag" class="player-tag"></span>
+                </div>
+              </div>
+              <span id="top-game-meta" class="game-pill"></span>
+            </div>
+
+            <div class="board-row">
+              <div class="eval-bar" id="eval-bar" aria-hidden="true">
+                <div class="eval-fill-white" id="eval-white"></div>
+                <span class="eval-score eval-score-top" id="eval-top"></span>
+                <span class="eval-score eval-score-bottom" id="eval-bottom"></span>
+              </div>
+              <div class="board-frame">
+                <div id="board" role="group" aria-label="체스판. 방향키로 칸을 이동하고 Enter로 선택할 수 있습니다." tabindex="-1">
+                  <svg id="board-art" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <filter id="piece-shadow" x="-12%" y="-10%" width="124%" height="128%">
+                        <feDropShadow dx="0" dy="2.2" stdDeviation="1.4" flood-color="#141210" flood-opacity="0.32"/>
+                      </filter>
+                    </defs>
+                    <g id="board-squares"></g><g id="board-pieces"></g><g id="board-overlays"></g><g id="board-drag"></g>
+                  </svg>
+                  <div id="board-buttons"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-bar player-bottom">
+              <div class="player-identity">
+                <span class="player-avatar" id="bottom-avatar" data-color="w" aria-hidden="true"><svg><use href="#icon-user"/></svg></span>
+                <div class="player-meta">
+                  <strong id="bottom-player-name"></strong>
+                  <span id="orientation" class="player-tag"></span>
+                </div>
+              </div>
+              <button type="button" id="flip" class="quiet-button"><svg aria-hidden="true"><use href="#icon-flip"/></svg> 판 뒤집기 <kbd>F</kbd></button>
+            </div>
+          </div>
+
+          <div class="workbench" id="panel-body" hidden>
+            <article class="puzzle-card" aria-labelledby="puzzle-title">
+              <div class="puzzle-meta">
+                <span id="turn-pill" class="turn-pill"></span>
+                <span id="puzzle-number"></span>
+              </div>
+              <div class="coach-row">
+                <span class="coach-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="8" fill="#312E2B"/>
+                    <path d="M12 62c2-14 11-21 20-21s18 7 20 21z" fill="#46687A"/>
+                    <path d="M25 41l7 9 7-9c-2.2-.8-4.6-1.2-7-1.2s-4.8.4-7 1.2z" fill="#D5E4EC"/>
+                    <rect x="27" y="34" width="10" height="9" rx="3" fill="#E3C29C"/>
+                    <ellipse cx="32" cy="25" rx="12" ry="13.5" fill="#FADAAE"/>
+                    <path d="M20 22c0-9 5.5-14 12.5-14 7.2 0 11.5 4.8 11.5 13-2.5-4.5-6.8-6-12-6-5.2 0-9.2 1.8-12 7z" fill="#543426"/>
+                    <path d="M21.5 29c1.2 5.6 5.4 9.5 10.5 9.5s9.3-3.9 10.5-9.5c-2.2 2.4-6 3.5-10.5 3.5s-8.3-1.1-10.5-3.5z" fill="#6A4632"/>
+                    <rect x="22" y="21.5" width="8.5" height="6" rx="2" fill="none" stroke="#301B17" stroke-width="1.8"/>
+                    <rect x="33.5" y="21.5" width="8.5" height="6" rx="2" fill="none" stroke="#301B17" stroke-width="1.8"/>
+                    <path d="M30.5 24.5h3" stroke="#301B17" stroke-width="1.8"/>
+                    <circle cx="26.2" cy="24.5" r="1.4" fill="#262421"/>
+                    <circle cx="37.8" cy="24.5" r="1.4" fill="#262421"/>
+                    <path d="M28.5 31.8c2.2 1.6 4.8 1.6 7 0" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="coach-bubble" id="coach-bubble" data-state="ready">
+                  <div class="coach-head">
+                    <span id="status-badge" class="status-badge" data-state="ready">복기</span>
+                    <h2 id="puzzle-title">최선의 수를 찾으세요</h2>
+                  </div>
+                  <div class="prompt" id="puzzle-message" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+              <dl class="puzzle-facts">
+                <div><dt>오프닝</dt><dd id="puzzle-opening"></dd></div>
+                <div><dt>대국 단계</dt><dd id="puzzle-phase"></dd></div>
+                <div><dt>대국 상대</dt><dd id="puzzle-opponent"></dd></div>
+              </dl>
+            </article>
+
+            <div id="study-card" class="study-card" hidden>
+              <h2>실수와 최선의 수</h2>
+              <div class="move-comparison">
+                <div class="move-box move-box-blunder"><span class="move-label mistake-label"><span class="move-glyph" aria-hidden="true">??</span> 실수 수</span><strong id="blunder-san"></strong></div>
+                <div class="move-box move-box-best"><span class="move-label best-label"><span class="move-glyph" aria-hidden="true">★</span> 최선의 수</span><strong id="best-san"></strong></div>
+                <div class="move-box move-box-loss"><span class="move-label">평가 손실</span><strong id="puzzle-loss"></strong></div>
+              </div>
+              <div id="study-paths" role="group" aria-label="복기 진행 선택"></div>
+              <div class="study-steps" id="study-steps" role="group" aria-label="수순 탐색"></div>
+              <a id="game-link" target="_blank" rel="noopener noreferrer">원본 대국 보기 ↗</a>
+            </div>
+
+            <div class="actions">
+              <div class="actions-secondary">
+                <button type="button" id="hint"><svg aria-hidden="true"><use href="#icon-hint"/></svg>힌트 <kbd>H</kbd></button>
+                <button type="button" id="retry"><svg aria-hidden="true"><use href="#icon-retry"/></svg>다시 두기 <kbd>R</kbd></button>
+                <button type="button" id="reveal"><svg aria-hidden="true"><use href="#icon-eye"/></svg>해답 <kbd>S</kbd></button>
+              </div>
+              <button type="button" class="primary" id="next">다음 퍼즐 <kbd>N</kbd><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+            </div>
+
+            <aside class="session-card" aria-label="복습 기록">
+              <div><span class="session-label"><svg class="session-icon session-icon-good" aria-hidden="true"><use href="#icon-check"/></svg>해결한 퍼즐</span><strong id="session-solved">0</strong></div>
+              <div><span class="session-label"><svg class="session-icon session-icon-streak" aria-hidden="true"><use href="#icon-flame"/></svg>연속 풀이</span><strong id="session-streak">0<span>일</span></strong></div>
+            </aside>
+          </div>
+        </div>
+
+        <section id="library" class="card library" aria-labelledby="library-title" hidden>
+          <h2 id="library-title">퍼즐 목록</h2>
+          <ul id="library-rows"></ul>
+          <div class="pagination" id="pagination" hidden>
+            <button type="button" id="library-prev">이전</button><span id="library-page"></span><button type="button" id="library-next">다음</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="analytics" class="page-view" aria-labelledby="analytics-title" hidden>
+        <div class="page-heading"><div><h1 id="analytics-title">실수 분석</h1><p id="analytics-subtitle">단계와 유형별로 실수를 살펴보세요.</p></div></div>
+        <div class="metric-grid" id="analytics-metrics"></div>
+        <div class="analytics-grid">
+          <article class="card chart-card chart-card-loss"><h2>대국 단계별 평균 손실</h2><p>센티폰(cp) · 메이트 평가 제외</p><div id="phase-chart"></div></article>
+          <article class="card chart-card chart-card-warn"><h2>많이 나온 실수 유형</h2><p>기보에서 추출한 퍼즐 수</p><div id="motif-chart"></div></article>
+          <article class="card chart-card chart-card-loss"><h2>손실이 큰 오프닝</h2><p>평균 손실 상위 5개 · 메이트 평가 제외</p><div id="opening-chart"></div></article>
+          <article class="card chart-card"><h2>최근 14일 풀이</h2><p>이 브라우저에 저장된 풀이 날짜</p><div id="streak-chart"></div></article>
+        </div>
+      </section>
+
+      <section id="settings" class="page-view" aria-labelledby="settings-title" hidden>
+        <div class="page-heading"><div><h1 id="settings-title">설정</h1><p>공개 기보를 확인하고 복습 기록을 관리하세요.</p></div></div>
+        <div class="settings-grid">
+          <article class="card settings-card">
+            <h2>Chess.com 기보 미리보기</h2>
+            <p>사용자 이름으로 최근 공개 대국과 오프닝을 불러옵니다.</p>
+            <form id="preview-form">
+              <label for="chess-username">Chess.com 사용자 이름</label>
+              <div class="form-control"><input id="chess-username" name="username" value="" placeholder="예: Hikaru, MagnusCarlsen" autocomplete="username" maxlength="25" aria-describedby="preview-status"><button type="submit" class="primary" id="preview-submit">불러오기</button></div>
+            </form>
+            <p id="preview-status" class="inline-status" role="status"></p>
+            <a id="preview-archive" target="_blank" rel="noopener noreferrer" hidden>Chess.com에서 기보 열기 ↗</a>
+            <ul id="preview-results" class="preview-results"></ul>
+          </article>
+          <article class="card settings-card">
+            <h2>복습 기록 백업</h2>
+            <p>이 브라우저의 풀이와 복습 일정을 JSON으로 저장할 수 있습니다. 가져올 때 퍼즐마다 더 최근 기록을 사용합니다.</p>
+            <div class="backup-actions"><button type="button" id="export">JSON 내보내기</button><button type="button" id="import">JSON 가져오기</button></div>
+            <input type="file" id="backup-file" accept=".json,application/json" hidden>
+            <p id="backup-status" class="inline-status" role="status"></p>
+          </article>
+          <article class="card settings-card setup-card">
+            <h2>내 대국 자동 분석 켜기</h2>
+            <ol>
+              <li>공개 GitHub 저장소에 프로젝트를 올리고 <strong>Settings → Secrets and variables → Actions → Variables</strong>에서 <code>CHESSCOM_USERNAME</code>을 설정합니다.</li>
+              <li><strong>Settings → Pages → Source</strong>에서 <strong>GitHub Actions</strong>를 선택합니다. 워크플로가 <code>docs/</code>를 게시합니다.</li>
+              <li><strong>Actions → Daily blunders and Pages → Run workflow</strong>를 실행합니다. 이후 매일 03:00 KST에 예약 실행됩니다.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+      <noscript><p>퍼즐을 풀려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    </main>
+  </div>
+
+  <dialog id="promotion-dialog" aria-labelledby="promotion-title">
+    <form method="dialog">
+      <h2 id="promotion-title">승격할 기물을 고르세요</h2>
+      <div class="promotion-options" id="promotion-options"></div>
+      <button type="submit" value="cancel">취소</button>
+    </form>
+  </dialog>
+
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="account-dialog-title">Chess.com 계정 실수 분석</h2>
+        <p class="dialog-subtitle" id="engine-mode-badge"></p>
+      </div>
+      <button type="button" id="account-close" class="dialog-close" aria-label="닫기">×</button>
+    </div>
+    <form id="account-analyze-form" class="account-form">
+      <label for="analyze-username">Chess.com 아이디
+        <input id="analyze-username" name="username" placeholder="예: Hikaru, MagnusCarlsen" autocomplete="username" maxlength="25" required>
+      </label>
+      <div class="account-options">
+        <label for="analyze-limit">분석할 새 대국 수
+          <select id="analyze-limit">
+            <option value="10">최근 10판 (빠름)</option>
+            <option value="30" selected>최근 30판 (추천)</option>
+            <option value="60">최근 60판</option>
+            <option value="0">전체 판 (모두)</option>
+          </select>
+        </label>
+        <label for="analyze-depth">엔진 정밀도
+          <select id="analyze-depth">
+            <option value="12">빠름 (Depth 12)</option>
+            <option value="14">표준 (Depth 14)</option>
+            <option value="15">정밀 (Depth 15)</option>
+          </select>
+        </label>
+      </div>
+      <div id="analyze-progress-wrap" class="analyze-progress" hidden>
+        <div class="progress-track"><div id="analyze-progress-bar" class="progress-bar"></div></div>
+        <p id="analyze-progress-text" class="progress-text" role="status" aria-live="polite"></p>
+      </div>
+      <p id="analyze-error" class="inline-status" role="status" hidden></p>
+      <div class="account-actions">
+        <button type="submit" class="primary" id="analyze-submit">실수 분석 시작</button>
+        <button type="button" id="analyze-stop" hidden>중지</button>
+      </div>
+    </form>
+    <div class="saved-profiles-section">
+      <h3>저장된 계정</h3>
+      <ul id="saved-profiles" class="saved-profiles"></ul>
+    </div>
+  </dialog>
+</body>
+</html>

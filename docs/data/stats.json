@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "source": "demo",
+  "username": null,
+  "puzzleCount": 12,
+  "gamesProcessed": 12,
+  "processedGames": [
+    [
+      "url:https://lichess.org/game/R5BfLQdA"
+    ],
+    [
+      "url:https://lichess.org/game/mJlZVQjJ"
+    ],
+    [
+      "url:https://lichess.org/game/VlZJeZFR"
+    ],
+    [
+      "url:https://lichess.org/game/cQcxf3xH"
+    ],
+    [
+      "url:https://lichess.org/game/eItBrW8j"
+    ],
+    [
+      "url:https://lichess.org/game/Lp3h1Rlb"
+    ],
+    [
+      "url:https://lichess.org/game/rfsxt0Gm"
+    ],
+    [
+      "url:https://lichess.org/game/g4PkwVyg"
+    ],
+    [
+      "url:https://lichess.org/game/BUmhzqOO"
+    ],
+    [
+      "url:https://lichess.org/game/S6ffUQMQ"
+    ],
+    [
+      "url:https://lichess.org/game/pGtJGs50"
+    ],
+    [
+      "url:https://lichess.org/game/Bg1XmQNB"
+    ]
+  ],
+  "phaseAverages": {
+    "endgame": 685,
+    "middlegame": 800,
+    "opening": 828
+  },
+  "motifCounts": {
+    "endgame_mistake": 3,
+    "hanging_piece": 3,
+    "king_safety": 1,
+    "missed_tactic": 2,
+    "positional_blunder": 3
+  },
+  "worstOpenings": [
+    {
+      "name": "Italian Game: Anti-Fried Liver Defense",
+      "averageCpLoss": 1380,
+      "count": 1
+    },
+    {
+      "name": "Queen's Gambit Accepted: Old Variation",
+      "averageCpLoss": 1053,
+      "count": 1
+    },
+    {
+      "name": "Queen's Pawn Game: Accelerated London System",
+      "averageCpLoss": 841,
+      "count": 1
+    },
+    {
+      "name": "Italian Game: Two Knights Defense, Ulvestad Variation",
+      "averageCpLoss": 775,
+      "count": 1
+    },
+    {
+      "name": "Queen's Gambit Declined",
+      "averageCpLoss": 703,
+      "count": 1
+    },
+    {
+      "name": "Caro-Kann Defense: Exchange Variation",
+      "averageCpLoss": 688,
+      "count": 1
+    },
+    {
+      "name": "Queen's Gambit Accepted: Alekhine Defense",
+      "averageCpLoss": 681,
+      "count": 1
+    },
+    {
+      "name": "Sicilian Defense: Smith-Morra Gambit Accepted",
+      "averageCpLoss": 670,
+      "count": 1
+    },
+    {
+      "name": "Caro-Kann Defense",
+      "averageCpLoss": 571,
+      "count": 1
+    },
+    {
+      "name": "French Defense: Steinitz Attack",
+      "averageCpLoss": 548,
+      "count": 1
+    }
+  ]
+}
